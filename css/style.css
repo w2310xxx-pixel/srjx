@@ -1,0 +1,581 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-heiti: "SimHei", "Heiti SC", "STHeiti", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    --font-brush: "Zhi Mang Xing", "Long Cang", "STKaiti", "KaiTi", cursive;
+    --title-width: clamp(154px, 36.4vw, 322px);
+    --title-hero-width: clamp(220px, 52vw, 460px);
+}
+
+body {
+    background-color: #050510;
+    overflow: hidden;
+    font-family: var(--font-brush);
+    color: #fff;
+}
+
+/* ========== 开场：流动星空 + 粒子倒计时 ========== */
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #050510;
+    transition: opacity 0.45s ease;
+}
+
+.intro-particles-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.intro-ui {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.intro-ui .intro-panel {
+    pointer-events: none;
+}
+
+.intro-ui .btn-start {
+    pointer-events: auto;
+}
+
+.intro-screen.hidden {
+    display: none;
+    pointer-events: none;
+}
+
+.intro-screen.intro-fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-panel {
+    text-align: center;
+}
+
+.intro-panel.hidden {
+    display: none;
+}
+
+.intro-tagline {
+    font-family: var(--font-heiti);
+    font-weight: 700;
+    font-size: clamp(18px, 3.2vw, 24px);
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 40px;
+}
+
+/* 高级质感按钮 */
+.btn-start {
+    position: relative;
+    font-family: var(--font-heiti);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    color: #fff;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-start__shine {
+    position: absolute;
+    inset: -2px;
+    border-radius: 3px;
+    background: linear-gradient(
+        120deg,
+        rgba(255, 142, 200, 0.5),
+        rgba(0, 255, 255, 0.35),
+        rgba(255, 142, 200, 0.5)
+    );
+    background-size: 200% 100%;
+    animation: btn-shine 4s linear infinite;
+    opacity: 0.65;
+    z-index: 0;
+}
+
+.btn-start__inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 17px 44px 17px 48px;
+    background: linear-gradient(165deg, rgba(28, 28, 42, 0.95) 0%, rgba(12, 12, 22, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 2px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.12) inset,
+        0 18px 48px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.btn-start__arrow {
+    font-size: 18px;
+    letter-spacing: 0;
+    text-indent: 0;
+    opacity: 0.7;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+}
+
+.btn-start:hover .btn-start__inner {
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.18) inset,
+        0 22px 56px rgba(255, 20, 147, 0.18),
+        0 0 40px rgba(0, 255, 255, 0.08);
+}
+
+.btn-start:hover .btn-start__arrow {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+.btn-start:active {
+    transform: translateY(0);
+}
+
+.btn-start:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes btn-shine {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+.countdown-label {
+    font-family: var(--font-heiti);
+    font-weight: 700;
+    font-size: clamp(14px, 2.2vw, 18px);
+    letter-spacing: 0.35em;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 20px;
+}
+
+.intro-countdown.countdown-out {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.countdown-hint {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.intro-countdown {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 12vh;
+}
+
+.intro-countdown .countdown-label {
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.35);
+}
+
+/* ========== 主画面 ========== */
+.main-experience {
+    position: fixed;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.main-experience.main-hidden {
+    pointer-events: none;
+}
+
+body.main-active .main-experience {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+#bg-glow {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 20, 147, 0.12) 0%, rgba(0, 255, 255, 0.06) 50%, transparent 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+    display: grid;
+    grid-template-rows: minmax(0, 22vh) 1fr minmax(0, auto);
+    align-items: start;
+    padding: 16px 24px 32px;
+}
+
+.header {
+    grid-row: 1;
+    width: 100%;
+    text-align: left;
+    padding-left: 20%;
+    align-self: start;
+    padding-top: 1vh;
+    min-height: 0;
+}
+
+.title-wrap {
+    display: inline-block;
+    line-height: 0;
+}
+
+.title-image {
+    display: block;
+    width: var(--title-width);
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.1));
+}
+
+/* 标题：居中放大出现 → 缩小到顶栏 */
+.title-wrap.title-hero {
+    position: fixed;
+    left: 50%;
+    top: 42%;
+    z-index: 30;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.title-wrap.title-hero .title-image {
+    width: var(--title-hero-width);
+}
+
+.title-wrap.title-hero-visible {
+    opacity: 1;
+}
+
+.title-wrap.title-settle {
+    top: 9%;
+    transform: translate(-50%, 0) scale(0.7);
+    transition:
+        top 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.7s ease;
+}
+
+.title-wrap.title-landed {
+    position: static;
+    transform: none;
+    opacity: 1;
+}
+
+.title-wrap.title-landed .title-image {
+    width: var(--title-width);
+}
+
+.main-blessing {
+    display: block;
+    width: clamp(200px, 35vw, 420px);
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+    margin-left: 15%;
+    margin-right: auto;
+}
+
+/* 蛋糕两侧祝福书法 */
+.blessing-side {
+    position: fixed;
+    top: 65%;
+    z-index: 12;
+    width: clamp(352px, 44vw, 560px);
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.12));
+    opacity: 0;
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blessing-side--left {
+    left: clamp(-80px, -8vw, -20px);
+    transform: translateY(-50%) rotate(-2deg) translateX(-100px);
+}
+
+.blessing-side--right {
+    right: clamp(-80px, -8vw, -20px);
+    top: 55%;
+    transform: translateY(-50%) rotate(2deg) translateX(100px);
+}
+
+.blessing-side.reveal-in {
+    opacity: 1;
+}
+
+.blessing-side--left.reveal-in {
+    transform: translateY(-50%) rotate(-2deg) translateX(0);
+}
+
+.blessing-side--right.reveal-in {
+    transform: translateY(-50%) rotate(2deg) translateX(0);
+}
+
+.album-container {
+    grid-row: 3;
+    pointer-events: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: flex-end;
+    align-self: end;
+    width: 100%;
+    perspective: 1200px;
+    flex-wrap: wrap;
+    position: relative;
+}
+
+.photo-set {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    position: absolute;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.photo-set-1 {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.photo-set-2 {
+    opacity: 0;
+    transform: translateX(100px);
+    pointer-events: none;
+}
+
+.album-container.show-set-2 .photo-set-1 {
+    opacity: 0;
+    transform: translateX(-100px);
+    pointer-events: none;
+}
+
+.album-container.show-set-2 .photo-set-2 {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+body.title-ready .album-container {
+    pointer-events: auto;
+}
+
+.photo-card {
+    width: 120px;
+    height: 160px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 20, 147, 0.35);
+    border-radius: 10px;
+    overflow: visible;
+    position: relative;
+    transform: rotateY(-12deg) rotateX(8deg);
+    transition:
+        transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+        width 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+        height 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+        box-shadow 0.45s ease,
+        border-color 0.35s ease,
+        opacity 0.85s ease,
+        filter 0.85s ease,
+        z-index 0.01s;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.photo-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: linear-gradient(to bottom, transparent 55%, rgba(5, 5, 16, 0.75));
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.photo-card.active {
+    width: 240px;
+    height: 320px;
+    transform: rotateY(0deg) rotateX(0deg) translateY(-35px) scale(1.05);
+    border-color: #00ffff;
+    box-shadow:
+        0 0 40px rgba(0, 255, 255, 0.5),
+        0 0 70px rgba(255, 20, 147, 0.3),
+        0 30px 60px rgba(0, 0, 0, 0.6);
+    z-index: 200;
+}
+
+.photo-card.active::after {
+    opacity: 0.25;
+}
+
+.photo-card img,
+.photo-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    filter: saturate(1.25) contrast(1.08);
+    transition:
+        transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1),
+        filter 0.35s ease;
+    transform-origin: center center;
+}
+
+.photo-card.active img,
+.photo-card.active video {
+    transform: scale(1.15);
+    filter: saturate(1.5) contrast(1.15) brightness(1.08);
+}
+
+/* 依次淡入 */
+.reveal-item {
+    opacity: 0;
+}
+
+.reveal-item.reveal-in {
+    animation: reveal-fade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.photo-card.reveal-in {
+    animation: reveal-fade-up 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reveal-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes reveal-fade-up {
+    from {
+        opacity: 0;
+        transform: rotateY(-12deg) rotateX(8deg) translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: rotateY(-12deg) rotateX(8deg) translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ui-layer {
+        padding: 20px 12px;
+    }
+
+    :root {
+        --title-width: clamp(140px, 55vw, 238px);
+        --title-hero-width: clamp(200px, 75vw, 340px);
+    }
+
+    .title-wrap.title-settle {
+        top: 7%;
+        transform: translate(-50%, 0) scale(0.7);
+    }
+
+    .btn-start__inner {
+        padding: 15px 32px 15px 36px;
+        gap: 10px;
+    }
+
+    .photo-card {
+        width: 80px;
+        height: 106px;
+    }
+
+    .photo-card:hover {
+        width: 140px;
+        height: 186px;
+        transform: translateY(-16px) scale(1.05);
+    }
+
+    .album-container {
+        gap: 12px;
+    }
+
+    .blessing-side {
+        width: clamp(256px, 72vw, 400px);
+        top: 65%;
+    }
+
+    .blessing-side--left {
+        left: clamp(-60px, -10vw, -10px);
+    }
+
+    .blessing-side--right {
+        right: clamp(-60px, -10vw, -10px);
+    }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属生日惊喜</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zhi+Mang+Xing&family=Long+Cang&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intro-active">
+
+    <div id="intro-screen" class="intro-screen" aria-hidden="false">
+        <canvas id="intro-particles-canvas" class="intro-particles-canvas"></canvas>
+        <div class="intro-ui">
+            <div id="intro-welcome" class="intro-panel intro-welcome">
+                <p class="intro-tagline">一份小小的惊喜，为你而来</p>
+                <button type="button" id="btn-start" class="btn-start">
+                    <span class="btn-start__shine" aria-hidden="true"></span>
+                    <span class="btn-start__inner">
+                        <span class="btn-start__text">开启祝福</span>
+                        <span class="btn-start__arrow" aria-hidden="true">→</span>
+                    </span>
+                </button>
+            </div>
+            <div id="intro-countdown" class="intro-panel intro-countdown hidden" aria-hidden="true">
+                <p class="countdown-label">惊喜即将开启</p>
+                <p class="countdown-hint" aria-live="polite">粒子倒计时</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-experience" class="main-experience main-hidden" aria-hidden="true">
+        <div id="bg-glow" class="reveal-item"></div>
+        <div id="canvas-container" class="reveal-item"></div>
+
+        <div class="ui-layer">
+            <header class="header">
+                <div id="title-wrap" class="title-wrap">
+                    <img
+                        src="assets/images/title-happy-birthday.png"
+                        alt="生日快乐 Happy Birthday"
+                        class="title-image"
+                        id="title-image"
+                        width="1000"
+                        height="400"
+                        decoding="async"
+                    >
+                </div>
+                <img
+                    id="main-blessing"
+                    class="main-blessing reveal-item"
+                    src="assets/images/main-blessing.png"
+                    alt="祝秀秀生日快乐！"
+                >
+            </header>
+
+            <img
+                class="blessing-side blessing-side--left reveal-item"
+                src="assets/images/blessing-left.png"
+                alt="今岁胜往岁，所得皆所愿"
+                width="963"
+                height="1024"
+            >
+            <img
+                class="blessing-side blessing-side--right reveal-item"
+                src="assets/images/blessing-right.png"
+                alt="愿所行皆坦途，多喜乐长安宁"
+                width="963"
+                height="1024"
+            >
+
+            <div class="album-container reveal-item">
+                <div class="photo-set photo-set-1">
+                    <div class="photo-card reveal-item">
+                        <video src="assets/images/d985970a14b578e4cac57d6ccc3c559f.mp4" autoplay loop muted playsinline data-fallback="https://picsum.photos/300/400?random=1" alt="美好瞬间 1"></video>
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <video src="assets/images/bd8590945c8515b32de9e15d7e5ee49d.mp4" autoplay loop muted playsinline data-fallback="https://picsum.photos/300/400?random=2" alt="美好瞬间 2"></video>
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <img src="assets/images/b50b82fd8d887006a29593aad706c2e0.jpg" data-fallback="https://picsum.photos/300/400?random=3" alt="美好瞬间 3">
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <img src="assets/images/b79d17c24d5b1c42acf6a9e87e1df59e.png" data-fallback="https://picsum.photos/300/400?random=4" alt="美好瞬间 4">
+                    </div>
+                </div>
+                <div class="photo-set photo-set-2">
+                    <div class="photo-card reveal-item">
+                        <img src="assets/images/8ec2d5d178ff3272021fe3a9fe119d50.jpg" data-fallback="https://picsum.photos/300/400?random=5" alt="美好瞬间 5">
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <img src="assets/images/781298e2895d726a81cc757bdb959788.jpg" data-fallback="https://picsum.photos/300/400?random=6" alt="美好瞬间 6">
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <video src="assets/images/5月26日.mp4" autoplay muted loop playsinline data-fallback="https://picsum.photos/300/400?random=7" alt="美好瞬间 7"></video>
+                    </div>
+                    <div class="photo-card reveal-item">
+                        <video src="assets/images/16aca855de3d99a6452a18def2383982.mp4" autoplay muted loop playsinline data-fallback="https://picsum.photos/300/400?random=8" alt="美好瞬间 8"></video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/countdown-scene.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/particle-texture.js"></script>
+    <script>
+        document.querySelectorAll('.photo-card img, .photo-card video').forEach((el) => {
+            el.addEventListener('error', function onError() {
+                if (this.dataset.fallback && this.src !== this.dataset.fallback) {
+                    this.src = this.dataset.fallback;
+                }
+                this.removeEventListener('error', onError);
+            }, { once: true });
+        });
+    </script>
+    <script src="js/cake-particles.js"></script>
+    <script src="js/album-rotate.js"></script>
+</body>
+</html>
